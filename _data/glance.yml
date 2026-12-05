@@ -4,6 +4,7 @@
 #   writeups: Source, Category, Target, Tools
 #   recaps:   Event, Team, Result, Tools or Highlight
 #   notes:    Type, Topic, Covers, Tools
+#   authored: Event, Role, Category, Target
 # A new post with no entry simply has no box.
 
 # ---------- deep dives ----------
@@ -27,6 +28,18 @@ position-independent-code-x86-64:
   - { k: Topic, v: "ELF linking, loading and lazy binding" }
   - { k: Covers, v: "GOT, PLT, relocations, ld.so" }
   - { k: Tools, v: "GCC, objdump, readelf, GDB" }
+
+# ---------- challenges I wrote ----------
+hicybercon-entitlement:
+  - { k: Event, v: HI Cyber Con 2026 CTF }
+  - { k: Role, v: Challenge author }
+  - { k: Category, v: rev · medium }
+  - { k: Target, v: "15 KB packed x86-64 ELF keygenme" }
+hicybercon-letmeout:
+  - { k: Event, v: HI Cyber Con 2026 CTF }
+  - { k: Role, v: Challenge author }
+  - { k: Category, v: pwn · pyjail · hard }
+  - { k: Target, v: "Jinja2 3.1.6 sandbox on Python 3.13" }
 
 # ---------- AlpacaHack Daily ----------
 alpacahack-flag-printer-20xx:

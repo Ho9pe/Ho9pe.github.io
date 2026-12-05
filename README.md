@@ -76,7 +76,7 @@ tools/               converter + Docker scripts (excluded from the built site)
   ---
   ```
   The reading time is worked out at about 220 words a minute (`_includes/read-time.html`).
-- **Blog groups come from `_data/blog.yml`.** A post joins the first group that lists its slug under `posts`, otherwise the group that lists its `series` (Deep dives = Malware analysis and HTB Sherlocks, plus the PIC and whisper_evidence posts by slug; CTF writeups = Hardware and Black Hat). A post with a new series shows up under "All posts" only until that series is added to a group. The same file sets the topic buttons, the "Start here" and home-page featured posts (by slug), the monospace cover lines on cards and short card `teasers`. A tag not listed under `topics` still works on posts and in the URL; it just has no button.
+- **Blog groups come from `_data/blog.yml`.** A post joins the first group that lists its slug under `posts`, otherwise the group that lists its `series` (Deep dives = Malware analysis and HTB Sherlocks, plus the PIC and whisper_evidence posts by slug; Challenges I wrote = author writeups of my own CTF challenges; CTF writeups = Hardware and Black Hat). A post with a new series shows up under "All posts" only until that series is added to a group. The same file sets the topic buttons, the "Start here" and home-page featured posts (by slug), the monospace cover lines on cards and short card `teasers`. A tag not listed under `topics` still works on posts and in the URL; it just has no button.
 - **"At a glance" boxes come from `_data/glance.yml`**, one entry per post slug (writeups use Source, Category, Target, Tools; recaps and notes their own fields). Add one with every new post; a post without an entry simply has no box. It lives in a data file rather than front matter because the converter rewrites converted posts. Filtering happens in the browser (`site.js`) and keeps the state in the URL hash (`/blog/#deep-dives`, `/blog/#pwn`, `/blog/#alpacahack-daily+pwn`), so tag links on posts open the blog already filtered. Old series hashes such as `#htb-sherlocks` still work.
 - **Cards line up row by row.** Card grids use CSS subgrid: each card spans a fixed number of rows (`.card.r3` / `.r4` / `.r5`), so titles, text and tags start at the same height across a row. A card's direct children are its rows, so keep the markup flat when adding one.
 - **Table of contents.** Long posts start with a collapsible `<details class="toc" markdown="1">` that holds kramdown's `* TOC` / `{:toc}`. That is the fallback without JavaScript: `site.js` builds an "On this page" list from the post's `h2`s (or its `h3`s when there are fewer than two `h2`s), puts it in the side rail under the "At a glance" box (a collapsed list above the post on narrow screens) and hides the inline one. Sections are numbered 01, 02 … in the list and on the headings, replacing numbering typed into a heading ("3.", "4.1", "Step 2:", "Phase 5 -"; "Stage N" is kept because it names a stage); a heading starting with "Appendix" gets a dot instead. Tables in posts are wrapped in a scrolling `.table-wrap` so they fill the column.
@@ -120,7 +120,7 @@ Create `_posts/YYYY-MM-DD-slug.md` with the front matter above, write Markdown, 
 
 The converter drops the note's first H1, removes `table-of-contents` blocks and a "Contents" / "Table of Contents" heading left empty, replaces em and en dashes ("a - b" in text, "Stage 1: Load" in headings, just the character in code), turns `==highlight==` into `<mark>` and `[[link|alias]]` into plain text, copies `![[image.png]]` embeds into `assets/img/posts/`, applies the `replace` pairs (used to hide live challenge hosts), and wraps the body in `{% raw %}`.
 
-> **Without `--only` it rewrites every post listed in `posts.json`.** Any hand edits to a converted post are lost, so make edits in the Obsidian note (or in an `append` file or `replace` pair) and re-run. Every `source` path also has to exist on the machine you run it on. Posts not listed in `posts.json` (the CTF recaps, the malware analysis, the side-channel writeup) are hand-written and never touched.
+> **Without `--only` it rewrites every post listed in `posts.json`.** Any hand edits to a converted post are lost, so make edits in the Obsidian note (or in an `append` file or `replace` pair) and re-run. Every `source` path also has to exist on the machine you run it on. Posts not listed in `posts.json` (the CTF recaps, the malware analysis, the side-channel writeup, the author writeups of my own challenges) are hand-written and never touched.
 
 ### Edit pages
 
@@ -131,11 +131,11 @@ The converter drops the note's first H1, removes `table-of-contents` blocks and 
 
 ### Update the CV
 
-The CV source isn't in this repo. It's the LaTeX in `V:\Resume`, and the site uses the PhD-applicant version **with the phone number removed**:
+The CV source isn't in this repo. It's the LaTeX in `V:\Resume`. The site copy is built **without the phone number** and with a general tagline, because anyone can download it:
 
 ```
 cd V:\Resume
-pdflatex -jobname=cv-public "\def\cvphone{}\def\cvtagline{Prospective PhD Student --- Systems Security \& Machine Learning}\def\cvshowlanguages{0}\input{cv-erasmus-masters}"
+pdflatex -jobname=cv-public "\def\cvphone{}\def\cvtagline{Systems Security \& Machine Learning}\def\cvshowlanguages{0}\input{cv-erasmus-masters}"
 copy cv-public.pdf V:\Ho9pe.github.io\assets\cv\Md_Asif_Sajeed_CV.pdf
 ```
 

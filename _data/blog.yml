@@ -8,6 +8,9 @@ groups:
     deep: true            # amber labels, "Deep dive" badge in the list
     series: [Malware analysis, HTB Sherlocks]
     posts: [position-independent-code-x86-64, blackhat-whisper-evidence]
+  - label: Challenges I wrote
+    series: [Challenges I wrote]
+    tile: Author writeups for my HI Cyber Con 2026 CTF challenges
   - label: AlpacaHack Daily
     series: [AlpacaHack Daily]
     tile: pwn, rev, crypto and web, one challenge at a time
@@ -21,7 +24,8 @@ groups:
     tile: Holmes CTF 2025 and Cyber Apocalypse 2026, both played solo
   - label: Notes
     series: [Notes]
-    tile: "From my Obsidian vault: binaries, Linux internals and learning"
+    # No home tile, so the home page keeps four tiles in one row. To bring it back:
+    # tile: "From my Obsidian vault: binaries, Linux internals and learning"
 # Groups with a `tile` text get a tile on the home page.
 
 # Topic buttons on the blog index (post tags). A tag not listed here still
